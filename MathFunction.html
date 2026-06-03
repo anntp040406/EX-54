@@ -1,0 +1,187 @@
+<!-- Calculator Table
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title>Calculator Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 400px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        .label-cell {
+            text-align: right;
+            width: 40%;
+            font-weight: bold;
+        }
+        input {
+            width: 95%;
+            border: none;
+            outline: none;
+        }
+        .buttons-row td {
+            text-align: center;
+        }
+        button {
+            cursor: pointer;
+            padding: 5px 10px;
+            margin: 2px;
+        }
+        #result {
+            background-color: #f9f9f9;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <table>
+        <tbody id="input-fields">
+            <!-- Dùng loop để render các dòng a, b, c vào đây -->
+            <!--
+        </tbody>
+        <tr>
+            <td class="label-cell">Result:</td>
+            <td id="result"></td>
+        </tr>
+        <tr class="buttons-row">
+            <td colspan="2">
+                <button onclick="calculate('MAX')">MAX</button>
+                <button onclick="calculate('MIN')">MIN</button>
+                <button onclick="calculate('SIN')">sin(a)</button>
+                <button onclick="calculate('COS')">Cos(a)</button>
+                <button onclick="calculate('POW')">a^b</button>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        // 1. Dùng loop để tạo các ô nhập liệu a, b, c
+        const labels = ['a', 'b', 'c'];
+        const inputContainer = document.getElementById("input-fields");
+        
+        labels.forEach(label => {
+            let row = `<tr>
+                <td class="label-cell">${label}:</td>
+                <td><input type="number" id="val_${label}" placeholder="Nhập số..."></td>
+            </tr>`;
+            inputContainer.innerHTML += row;
+        });
+
+        // 2. Hàm xử lý tính toán
+        function calculate(type) {
+            // Lấy giá trị từ các ô input
+            let a = parseFloat(document.getElementById("val_a").value) || 0;
+            let b = parseFloat(document.getElementById("val_b").value) || 0;
+            let c = parseFloat(document.getElementById("val_c").value) || 0;
+            let res = 0;
+
+            switch(type) {
+                case 'MAX':
+                    res = Math.max(a, b, c);
+                    break;
+                case 'MIN':
+                    res = Math.min(a, b, c);
+                    break;
+                case 'SIN':
+                    // Lưu ý: Math.sin tính theo Radian (giống như ảnh mẫu của bạn)
+                    res = Math.sin(a); 
+                    break;
+                case 'COS':
+                    res = Math.cos(a);
+                    break;
+                case 'POW':
+                    res = Math.pow(a, b);
+                    break;
+            }
+
+            // Hiển thị kết quả
+            document.getElementById("result").innerText = res;
+        }
+    </script>
+
+</body>
+</html>
+-->
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title> Exercise 54</title>
+    <script>
+        function calculateMAX()
+        {
+            var a=eval(document.getElementById("input_a").value);
+            var b=eval(document.getElementById("input_b").value);
+            var c=eval(document.getElementById("input_c").value);
+            var max=Math.max(a,b,c);
+            document.getElementById("result").innerText=max;
+        }
+        function calculateMIN()
+        {
+            var a=eval(document.getElementById("input_a").value);
+            var b=eval(document.getElementById("input_b").value);
+            var c=eval(document.getElementById("input_c").value);
+            var min=Math.min(a,b,c);
+            document.getElementById("result").innerText=min;
+        }
+        function calculateSIN()
+        {
+            var a=eval(document.getElementById("input_a").value);
+            var sin=Math.sin(a);
+            document.getElementById("result").innerText=sin;
+        }
+        function calculateCOS()
+        {
+            var a=eval(document.getElementById("input_a").value);
+            var cos=Math.cos(a);
+            document.getElementById("result").innerText=cos;
+        }
+        function calculatePOW()
+        {
+            var a=eval(document.getElementById("input_a").value);
+            var b=eval(document.getElementById("input_b").value);
+            var pow=Math.pow(a,b);
+            document.getElementById("result").innerText=pow;
+        }
+    </script>
+</head>
+<body>
+    <table border="1" id="myTable" style="width: 300px; font-family: Arial, sans-serif; margin: 20px auto; border-collapse: collapse;">
+        <tr >
+            <td style="text-align: center;"> a:</td>
+            <td><input type="text" id="input_a" style="text-align: center; background-color: rgb(247, 189, 229); border: 0 solid #ccc; width: 300px;"></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"> b:</td>
+            <td><input type="text" id="input_b" style="text-align: center; background-color: rgb(189, 247, 247); border: 0 solid #ccc; width: 300px;"></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"> c:</td>
+            <td><input type="text" id="input_c" style="text-align: center; background-color: rgb(246, 247, 189); border: 0 solid #ccc; width: 300px;"></td>   
+        </tr>
+        <tr>
+            <td style="text-align: center;"> Result:</td>
+            <td id="result" style="text-align: center; background-color: #f9b7b7; border: 0 solid #ccc; width: 300px;"></td>   
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">
+               <input type="button" value="MAX" onclick="calculateMAX()">
+               <input type="button" value="MIN" onclick="calculateMIN()"> 
+               <input type="button" value="SIN(a)" onclick="calculateSIN()">
+               <input type="button" value="COS(a)" onclick="calculateCOS()">
+               <input type="button" value="a^b" onclick="calculatePOW()">
+            </td>
+        </tr>
+    </table>
+       
+
+
+
+</body>
+</html>
